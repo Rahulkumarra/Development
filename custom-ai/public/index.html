@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Zyricon · AI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1.5-4.5A9 9 0 1 1 21 12z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l5 15"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 2h6s0-1 1-2a6 6 0 0 0-4-10z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M10 14l4-4M8 11l-2 2a4 4 0 0 0 5 5l2-2M11 8l2-2a4 4 0 0 1 5 5l-2 2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="logo"><svg class="icon"><use href="#i-plus"/></svg></span>
+        <span class="brand-name">Zyricon</span>
+        <button class="icon-btn" data-action="toggle-sidebar" aria-label="Close sidebar"><svg class="icon"><use href="#i-panel"/></svg></button>
+      </div>
+      <button class="nav-item new-chat" data-action="new-chat"><svg class="icon"><use href="#i-plus"/></svg>New Chat</button>
+      <nav class="side-scroll">
+        <p class="label">Features</p>
+        <button class="nav-item" data-view="chats"><svg class="icon"><use href="#i-chat"/></svg>Chat</button>
+        <button class="nav-item" data-view="archived"><svg class="icon"><use href="#i-archive"/></svg>Archived</button>
+        <button class="nav-item" data-view="library"><svg class="icon"><use href="#i-library"/></svg>Library</button>
+        <hr>
+        <p class="label">Workspaces</p>
+        <button class="nav-item" data-action="new-project"><svg class="icon"><use href="#i-folder"/></svg>New Project</button>
+        <div id="workspaces"></div>
+      </nav>
+      <div class="premium">
+        <span class="round"><svg class="icon"><use href="#i-crown"/></svg></span>
+        <h3>Upgrade to premium</h3>
+        <p>Boost productivity with seamless automation and responsive AI, built to adapt to your needs.</p>
+        <button data-action="upgrade">Upgrade</button>
+      </div>
+    </aside>
+    <div class="backdrop" data-action="toggle-sidebar"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="pill open-side" data-action="toggle-sidebar" aria-label="Open sidebar"><svg class="icon"><use href="#i-panel"/></svg></button>
+        <button class="pill" id="modelBtn" data-action="model-menu"><span id="modelName"></span><svg class="icon"><use href="#i-chevron"/></svg></button>
+        <span class="spacer"></span>
+        <button class="pill" data-action="config" aria-label="Configuration"><span class="hide-sm">Configuration</span><svg class="icon"><use href="#i-gear"/></svg></button>
+        <button class="pill" data-action="export-menu" aria-label="Export"><span class="hide-sm">Export</span><svg class="icon"><use href="#i-export"/></svg></button>
+      </header>
+
+      <section class="content" id="content">
+        <div class="hero" id="hero">
+          <div class="orb"></div>
+          <h1>Ready to Create Something New?</h1>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="panel" id="panel"></div>
+      </section>
+
+      <footer class="dock" id="dock">
+        <div class="chips">
+          <button class="pill" data-prompt="Create an image of ">Create Image<svg class="icon"><use href="#i-image"/></svg></button>
+          <button class="pill" data-prompt="Brainstorm ideas about ">Brainstorm<svg class="icon"><use href="#i-bulb"/></svg></button>
+          <button class="pill" data-prompt="Make a step-by-step plan for ">Make a plan<svg class="icon"><use href="#i-doc"/></svg></button>
+        </div>
+        <form class="composer" id="composer">
+          <div class="files" id="files"></div>
+          <div class="input-row">
+            <svg class="icon spark"><use href="#i-spark"/></svg>
+            <textarea id="input" rows="1" placeholder="Ask Anything..." aria-label="Message"></textarea>
+          </div>
+          <div class="tools">
+            <button type="button" class="tool" data-action="attach"><svg class="icon"><use href="#i-clip"/></svg><span>Attach</span></button>
+            <button type="button" class="tool" data-action="config"><svg class="icon"><use href="#i-sliders"/></svg><span>Settings</span></button>
+            <button type="button" class="tool" data-action="options-menu"><svg class="icon"><use href="#i-grid"/></svg><span>Options</span></button>
+            <span class="spacer"></span>
+            <button type="button" class="circle" id="mic" data-action="mic" aria-label="Voice input"><svg class="icon"><use href="#i-mic"/></svg></button>
+            <button type="submit" class="circle send" id="send" aria-label="Send"><svg class="icon"><use href="#i-up" id="sendIcon"/></svg></button>
+          </div>
+          <input type="file" id="fileInput" multiple hidden>
+        </form>
+        <div class="cards">
+          <button class="card" data-prompt="Generate an image of ">
+            <span class="card-top"><span class="round"><svg class="icon"><use href="#i-image"/></svg></span><span class="tag">Create Image</span></span>
+            <strong>Image Generator</strong><small>Create high-quality images instantly from text.</small>
+          </button>
+          <button class="card" data-prompt="Create a slide presentation about ">
+            <span class="card-top"><span class="round"><svg class="icon"><use href="#i-doc"/></svg></span><span class="tag">Make Slides</span></span>
+            <strong>AI Presentation</strong><small>Turn ideas into engaging, professional presentations.</small>
+          </button>
+          <button class="card" data-prompt="Write production-ready code that ">
+            <span class="card-top"><span class="round"><svg class="icon"><use href="#i-code"/></svg></span><span class="tag">Generate Code</span></span>
+            <strong>Dev Assistant</strong><small>Generate clean, production ready code in seconds.</small>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="menu" id="menu" hidden></div>
+
+  <dialog id="config">
+    <form method="dialog" id="configForm">
+      <h2>Configuration</h2>
+      <label>Backend API URL<input name="apiUrl" placeholder="https://your-server.com/api/chat (empty = demo mode)"></label>
+      <label>Access token (optional)<input name="token" type="password" autocomplete="off"></label>
+      <label>System prompt<textarea name="system" rows="3" placeholder="You are a helpful assistant."></textarea></label>
+      <label>Temperature: <output id="tempOut"></output><input name="temperature" type="range" min="0" max="1" step="0.1"></label>
+      <label class="check"><input name="stream" type="checkbox">Stream the reply</label>
+      <label class="check"><input name="enterSends" type="checkbox">Enter sends (Shift+Enter for a new line)</label>
+      <div class="dialog-actions">
+        <button value="cancel" class="pill" formnovalidate>Cancel</button>
+        <button value="save" class="pill primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
